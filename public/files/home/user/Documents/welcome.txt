@@ -1,0 +1,5 @@
+Welcome to your Documents folder.
+
+Everything you see here lives on disk under public/files/Documents/.
+The File Explorer reads these files over HTTP, so editing a file on
+disk and refreshing the app will show the updated content.

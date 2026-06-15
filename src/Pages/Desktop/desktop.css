@@ -1,0 +1,231 @@
+.desktop {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+
+  background-color: #1a1a2e;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  transition: background-image 0.4s ease;
+
+  position: relative;
+  font-family: "Segoe UI", sans-serif;
+  user-select: none;
+}
+
+/* DARK OVERLAY */
+.desktop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+/* ---------------- ICONS ---------------- */
+/* The icon layer fills the desktop; each icon is positioned absolutely within
+   it by the JS column-wrap layout (see Desktop.jsx / iconLayout.js). The 24px
+   inset that used to live on this container is now the ICON_MARGIN applied via
+   top/left so the layout math and the visual origin stay in sync. */
+.icons {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  z-index: 2;
+}
+
+.icon {
+  /* Fixed box so the measured icon size is stable and columns never overlap. */
+  box-sizing: border-box;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px;
+  width: 84px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  transition: background 0.15s, border-color 0.15s;
+  font-size: 12px;
+}
+
+.icon:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.icon:focus {
+  outline: none;
+  background: rgba(0, 150, 255, 0.25);
+  border-color: rgba(120, 200, 255, 0.5);
+}
+
+.icon-glyph {
+  font-size: 30px;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
+}
+
+.icon-label {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+/* ---------------- START MENU ---------------- */
+.start-menu {
+  position: absolute;
+  bottom: 54px;
+  left: 10px;
+  width: 260px;
+  background: rgba(28, 28, 38, 0.96);
+  backdrop-filter: blur(16px);
+  border-radius: 12px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  z-index: 1001;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  animation: slideUp 0.15s ease;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.start-menu-header {
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 6px 10px;
+}
+
+.start-menu-item {
+  background: transparent;
+  border: none;
+  color: white;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: 0.12s;
+}
+
+.start-menu-item:hover {
+  background: rgba(120, 200, 255, 0.22);
+}
+
+.start-menu-item.power:hover {
+  background: rgba(232, 17, 35, 0.5);
+}
+
+/* ---------------- CONTEXT MENU ---------------- */
+.context-menu {
+  position: absolute;
+  min-width: 190px;
+  background: rgba(28, 28, 38, 0.97);
+  backdrop-filter: blur(16px);
+  border-radius: 10px;
+  padding: 6px;
+  z-index: 1002;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.context-item {
+  background: transparent;
+  border: none;
+  color: white;
+  text-align: left;
+  padding: 9px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: 0.12s;
+}
+
+.context-item:hover {
+  background: rgba(120, 200, 255, 0.22);
+}
+
+.context-sep {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 4px 6px;
+}
+
+/* ---------------- WALLPAPER PICKER ---------------- */
+.wp-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(3px);
+}
+
+.wp-picker {
+  width: min(560px, 86vw);
+  background: rgba(28, 28, 38, 0.97);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+  animation: slideUp 0.15s ease;
+}
+
+.wp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.wp-close {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  font-size: 14px;
+  border-radius: 6px;
+  width: 28px;
+  height: 28px;
+}
+.wp-close:hover { background: rgba(255, 255, 255, 0.14); color: white; }
+
+.wp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  padding: 18px;
+}
+
+.wp-thumb {
+  height: 110px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  background-size: cover;
+  background-position: center;
+  transition: 0.15s;
+}
+
+.wp-thumb:hover { transform: scale(1.02); border-color: rgba(120, 200, 255, 0.5); }
+.wp-thumb.selected { border-color: #6cc0ff; box-shadow: 0 0 0 2px rgba(108, 192, 255, 0.4); }

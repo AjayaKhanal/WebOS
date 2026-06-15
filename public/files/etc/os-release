@@ -1,0 +1,8 @@
+PRETTY_NAME="WebOS GNU/Linux 1.0 (focal)"
+NAME="WebOS GNU/Linux"
+VERSION_ID="1.0"
+VERSION="1.0 (focal)"
+ID=webos
+ID_LIKE=debian
+HOME_URL="https://webos.example"
+SUPPORT_URL="https://webos.example/support"

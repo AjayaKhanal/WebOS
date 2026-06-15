@@ -1,0 +1,203 @@
+.explorer { padding: 12px; position: relative; height: 100%; box-sizing: border-box; }
+
+.fx-toolbar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.fx-btn {
+  background: rgba(120, 200, 255, 0.14);
+  border: 1px solid rgba(120, 200, 255, 0.35);
+  color: #d8ecff;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.fx-btn:hover { background: rgba(120, 200, 255, 0.28); }
+
+.fx-empty {
+  grid-column: 1 / -1;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 12px;
+  padding: 8px 2px;
+}
+
+.fx-menu {
+  position: fixed;
+  z-index: 50;
+  min-width: 140px;
+  background: #1d2330;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  padding: 4px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.fx-menu-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  color: #e6eefc;
+  padding: 6px 10px;
+  font-size: 12px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.fx-menu-item:hover { background: rgba(120, 200, 255, 0.22); }
+.fx-danger { color: #ff9a9a; }
+.fx-danger:hover { background: rgba(255, 90, 90, 0.2); }
+
+.fx-menu-sep {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.12);
+  margin: 4px 6px;
+}
+
+/* "New ▸" parent row with a flyout submenu. */
+.fx-has-sub {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.fx-sub-arrow { color: rgba(255, 255, 255, 0.5); font-size: 11px; }
+
+.fx-submenu {
+  position: absolute;
+  top: -5px;
+  left: 100%;
+  min-width: 130px;
+  background: #1d2330;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  padding: 4px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  display: none;
+}
+
+.fx-has-sub:hover > .fx-submenu { display: block; }
+
+.breadcrumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.crumb {
+  background: transparent;
+  border: none;
+  color: #6cc0ff;
+  cursor: pointer;
+  font-size: 13px;
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+
+.crumb:hover { background: rgba(255, 255, 255, 0.1); }
+.crumb-sep { color: rgba(255, 255, 255, 0.4); }
+
+.explorer-loading,
+.explorer-error {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 13px;
+}
+.explorer-error { color: #ff8a8a; }
+
+.explorer-main {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.explorer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 84px);
+  gap: 8px;
+  flex: 1;
+  align-content: start;
+}
+
+.explorer-item {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  padding: 10px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.explorer-item:hover { background: rgba(120, 200, 255, 0.18); }
+.explorer-item.selected {
+  background: rgba(120, 200, 255, 0.22);
+  border-color: #6cc0ff;
+}
+.explorer-glyph { font-size: 30px; }
+.explorer-name { word-break: break-word; text-align: center; }
+
+.explorer-preview {
+  width: 240px;
+  flex-shrink: 0;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  max-height: 100%;
+}
+
+.preview-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(0, 0, 0, 0.3);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.preview-close {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  font-size: 12px;
+}
+.preview-close:hover { color: white; }
+
+.preview-body {
+  padding: 10px;
+  overflow: auto;
+  font-size: 12px;
+}
+
+.preview-body pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: "Consolas", "Menlo", monospace;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.preview-body img {
+  max-width: 100%;
+  border-radius: 6px;
+  display: block;
+}
+
+.preview-muted { color: rgba(255, 255, 255, 0.5); margin: 0; }

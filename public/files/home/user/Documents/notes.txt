@@ -1,0 +1,6 @@
+TODO
+----
+[x] Add a Calculator app
+[x] Serve real files from public/files
+[ ] Add a text editor to edit these files
+[ ] Persist changes back to disk

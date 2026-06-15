@@ -1,0 +1,30 @@
+.terminal {
+  height: 100%;
+  background: #0c0c10;
+  cursor: text;
+}
+
+.terminal-body {
+  height: 100%;
+  overflow: auto;
+  padding: 12px;
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 13px;
+  color: #d6ffd6;
+}
+
+.terminal-line { white-space: pre-wrap; line-height: 1.5; }
+
+.terminal-input-row { display: flex; gap: 6px; }
+
+.terminal-prompt { color: #00ff66; }
+
+.terminal-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #d6ffd6;
+  font-family: inherit;
+  font-size: 13px;
+}

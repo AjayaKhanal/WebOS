@@ -1,0 +1,182 @@
+{
+  "name": "/",
+  "children": [
+    {
+      "name": "bin",
+      "type": "folder",
+      "children": [
+        { "name": "bash", "type": "file" },
+        { "name": "cat", "type": "file" },
+        { "name": "ls", "type": "file" },
+        { "name": "cp", "type": "file" },
+        { "name": "mv", "type": "file" },
+        { "name": "rm", "type": "file" },
+        { "name": "grep", "type": "file" },
+        { "name": "nano", "type": "file" }
+      ]
+    },
+    {
+      "name": "boot",
+      "type": "folder",
+      "children": [
+        { "name": "vmlinuz", "type": "file" },
+        { "name": "initrd.img", "type": "file" },
+        {
+          "name": "grub",
+          "type": "folder",
+          "children": [
+            { "name": "grub.cfg", "type": "file", "path": "boot/grub/grub.cfg" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dev",
+      "type": "folder",
+      "children": [
+        { "name": "null", "type": "file" },
+        { "name": "zero", "type": "file" },
+        { "name": "sda", "type": "file" },
+        { "name": "tty0", "type": "file" }
+      ]
+    },
+    {
+      "name": "etc",
+      "type": "folder",
+      "children": [
+        { "name": "os-release", "type": "file", "path": "etc/os-release" },
+        { "name": "hostname", "type": "file", "path": "etc/hostname" },
+        { "name": "hosts", "type": "file", "path": "etc/hosts" },
+        { "name": "passwd", "type": "file", "path": "etc/passwd" },
+        { "name": "group", "type": "file", "path": "etc/group" },
+        { "name": "fstab", "type": "file", "path": "etc/fstab" },
+        { "name": "resolv.conf", "type": "file", "path": "etc/resolv.conf" },
+        {
+          "name": "ssh",
+          "type": "folder",
+          "children": [
+            { "name": "sshd_config", "type": "file", "path": "etc/ssh/sshd_config" }
+          ]
+        },
+        {
+          "name": "apt",
+          "type": "folder",
+          "children": [
+            { "name": "sources.list", "type": "file", "path": "etc/apt/sources.list" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "home",
+      "type": "folder",
+      "children": [
+        {
+          "name": "user",
+          "type": "folder",
+          "children": [
+            { "name": ".bashrc", "type": "file", "path": "home/user/.bashrc" },
+            { "name": ".profile", "type": "file", "path": "home/user/.profile" },
+            {
+              "name": "Documents",
+              "type": "folder",
+              "children": [
+                { "name": "welcome.txt", "type": "file", "path": "home/user/Documents/welcome.txt" },
+                { "name": "notes.txt", "type": "file", "path": "home/user/Documents/notes.txt" }
+              ]
+            },
+            { "name": "Downloads", "type": "folder", "children": [] },
+            {
+              "name": "Pictures",
+              "type": "folder",
+              "children": [
+                { "name": "logo.png", "type": "file", "path": "home/user/Pictures/logo.png" }
+              ]
+            },
+            { "name": "readme.md", "type": "file", "path": "home/user/readme.md" }
+          ]
+        }
+      ]
+    },
+    { "name": "lib", "type": "folder", "children": [] },
+    { "name": "media", "type": "folder", "children": [] },
+    { "name": "mnt", "type": "folder", "children": [] },
+    { "name": "opt", "type": "folder", "children": [] },
+    {
+      "name": "proc",
+      "type": "folder",
+      "children": [
+        { "name": "cpuinfo", "type": "file", "path": "proc/cpuinfo" },
+        { "name": "meminfo", "type": "file", "path": "proc/meminfo" }
+      ]
+    },
+    {
+      "name": "root",
+      "type": "folder",
+      "children": [
+        { "name": ".bashrc", "type": "file", "path": "root/.bashrc" }
+      ]
+    },
+    { "name": "run", "type": "folder", "children": [] },
+    {
+      "name": "sbin",
+      "type": "folder",
+      "children": [
+        { "name": "init", "type": "file" },
+        { "name": "reboot", "type": "file" },
+        { "name": "shutdown", "type": "file" },
+        { "name": "fsck", "type": "file" }
+      ]
+    },
+    { "name": "srv", "type": "folder", "children": [] },
+    { "name": "tmp", "type": "folder", "children": [] },
+    {
+      "name": "usr",
+      "type": "folder",
+      "children": [
+        {
+          "name": "bin",
+          "type": "folder",
+          "children": [
+            { "name": "env", "type": "file" },
+            { "name": "python3", "type": "file" },
+            { "name": "vim", "type": "file" }
+          ]
+        },
+        { "name": "lib", "type": "folder", "children": [] },
+        { "name": "local", "type": "folder", "children": [] },
+        { "name": "share", "type": "folder", "children": [] },
+        { "name": "include", "type": "folder", "children": [] }
+      ]
+    },
+    {
+      "name": "var",
+      "type": "folder",
+      "children": [
+        {
+          "name": "log",
+          "type": "folder",
+          "children": [
+            { "name": "syslog", "type": "file", "path": "var/log/syslog" },
+            { "name": "auth.log", "type": "file", "path": "var/log/auth.log" }
+          ]
+        },
+        {
+          "name": "www",
+          "type": "folder",
+          "children": [
+            {
+              "name": "html",
+              "type": "folder",
+              "children": [
+                { "name": "index.html", "type": "file", "path": "var/www/html/index.html" }
+              ]
+            }
+          ]
+        },
+        { "name": "cache", "type": "folder", "children": [] },
+        { "name": "tmp", "type": "folder", "children": [] }
+      ]
+    }
+  ]
+}

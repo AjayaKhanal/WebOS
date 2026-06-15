@@ -1,0 +1,5 @@
+# /etc/fstab: static file system information.
+# <file system> <mount point> <type> <options> <dump> <pass>
+UUID=0a1b2c3d-0000-4000-8000-abcdef012345 /     ext4  errors=remount-ro 0 1
+UUID=1234-ABCD                            /boot/efi vfat umask=0077    0 1
+/swapfile                                 none  swap  sw                0 0

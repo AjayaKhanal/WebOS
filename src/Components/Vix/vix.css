@@ -1,0 +1,90 @@
+.vix {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #14161c;
+  color: #c8d3e0;
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 13px;
+  outline: none;
+  cursor: text;
+}
+
+.vix-buffer {
+  flex: 1;
+  overflow: auto;
+  padding: 6px 0;
+  line-height: 1.45;
+}
+
+.vix-line {
+  display: flex;
+  white-space: pre;
+  padding: 0 8px;
+}
+
+.vix-gutter {
+  flex: none;
+  text-align: right;
+  margin-right: 12px;
+  color: #4b5468;
+  user-select: none;
+}
+
+.vix-text {
+  white-space: pre;
+}
+
+/* Block cursor for NORMAL / VISUAL modes. */
+.vix-cursor {
+  background: #7ee787;
+  color: #14161c;
+}
+
+.vix-sel {
+  background: #2d4f67;
+  color: #e6f1ff;
+}
+
+/* Status / command line at the bottom of the editor. */
+.vix-status {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 3px 10px;
+  font-size: 12px;
+  background: #0c0d12;
+  border-top: 1px solid #232838;
+}
+
+.vix-mode {
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.vix-normal .vix-mode { color: #7ee787; }
+.vix-insert .vix-mode { color: #ffd966; }
+.vix-visual .vix-mode { color: #c792ea; }
+.vix-command .vix-mode { color: #79c0ff; }
+
+.vix-file {
+  color: #8b97a8;
+}
+
+.vix-cmd {
+  flex: 1;
+  color: #9aa6b8;
+  white-space: pre;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vix-command .vix-cmd {
+  color: #e6f1ff;
+}
+
+.vix-pos {
+  color: #6b7689;
+  font-variant-numeric: tabular-nums;
+}

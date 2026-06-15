@@ -1,0 +1,4 @@
+Jan  1 00:00:01 webos kernel: [    0.000000] Linux version 1.0-webos
+Jan  1 00:00:02 webos systemd[1]: Reached target Basic System.
+Jan  1 00:00:03 webos systemd[1]: Started Login Service.
+Jan  1 00:00:04 webos NetworkManager: <info> device (eth0): link connected

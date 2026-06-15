@@ -1,0 +1,10 @@
+processor	: 0
+vendor_id	: GenuineIntel
+model name	: WebOS Virtual CPU @ 2.40GHz
+cpu MHz		: 2400.000
+cache size	: 8192 KB
+cores		: 4
+
+processor	: 1
+vendor_id	: GenuineIntel
+model name	: WebOS Virtual CPU @ 2.40GHz

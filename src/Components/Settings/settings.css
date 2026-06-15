@@ -1,0 +1,277 @@
+.settings {
+  display: flex;
+  height: 100%;
+  box-sizing: border-box;
+  color: #e6eefc;
+  font-size: 13px;
+}
+
+/* ---------------- SIDEBAR ---------------- */
+.set-nav {
+  width: 168px;
+  flex-shrink: 0;
+  background: rgba(0, 0, 0, 0.22);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.set-nav-head {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.4);
+  padding: 4px 10px 10px;
+}
+
+.set-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  color: #e6eefc;
+  padding: 9px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: 0.12s;
+}
+
+.set-nav-item:hover { background: rgba(255, 255, 255, 0.08); }
+
+.set-nav-item.active {
+  background: rgba(120, 200, 255, 0.22);
+  font-weight: 600;
+}
+
+.set-nav-icon { font-size: 15px; }
+
+/* ---------------- CONTENT ---------------- */
+.set-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 22px 26px;
+}
+
+.set-title {
+  margin: 0 0 4px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.set-sub {
+  margin: 0 0 20px;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 12.5px;
+}
+
+.set-group { margin-bottom: 20px; }
+
+.set-group-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: rgba(255, 255, 255, 0.45);
+  margin-bottom: 10px;
+}
+
+/* ---------------- WALLPAPER ---------------- */
+.wallpaper-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 12px;
+}
+
+.wallpaper-swatch {
+  position: relative;
+  height: 78px;
+  border-radius: 10px;
+  background-size: cover;
+  background-position: center;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: 0.15s;
+}
+
+.wallpaper-swatch:hover { transform: translateY(-2px); }
+
+.wallpaper-swatch.active {
+  border-color: #6cc0ff;
+  box-shadow: 0 0 0 2px rgba(108, 192, 255, 0.4);
+}
+
+.swatch-check {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  background: #6cc0ff;
+  color: #0b1322;
+  border-radius: 50%;
+  font-weight: 700;
+}
+
+/* ---------------- DATE & TIME ---------------- */
+.seg {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 9px;
+  padding: 3px;
+  gap: 3px;
+}
+
+.seg-btn {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.7);
+  padding: 7px 18px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: 0.12s;
+}
+.seg-btn:hover { color: #fff; }
+.seg-btn.active { background: rgba(120, 200, 255, 0.28); color: #fff; font-weight: 600; }
+
+.set-select {
+  width: 100%;
+  max-width: 280px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e6eefc;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.set-select:focus { outline: none; border-color: #6cc0ff; }
+.set-select option { background: #1d2330; color: #e6eefc; }
+
+.clock-preview {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 12px 18px;
+}
+.clock-preview-time { font-size: 24px; font-weight: 700; letter-spacing: 0.5px; }
+.clock-preview-date { font-size: 12px; color: rgba(255, 255, 255, 0.55); }
+
+/* ---------------- APPS ---------------- */
+.app-list { display: flex; flex-direction: column; gap: 8px; }
+
+.app-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 10px;
+}
+
+.app-row-icon { font-size: 24px; }
+
+.app-row-meta { display: flex; flex-direction: column; flex: 1; }
+.app-row-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.app-row-id { font-size: 11px; color: rgba(255, 255, 255, 0.45); }
+
+.app-row-tag {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 5px;
+  padding: 1px 6px;
+}
+
+.app-row-actions { display: flex; gap: 8px; }
+
+.app-open,
+.app-install,
+.app-remove {
+  border-radius: 7px;
+  padding: 6px 16px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.12s;
+}
+
+.app-open {
+  background: rgba(120, 200, 255, 0.16);
+  border: 1px solid rgba(120, 200, 255, 0.35);
+  color: #d8ecff;
+}
+.app-open:hover { background: rgba(120, 200, 255, 0.3); }
+
+.app-install {
+  background: rgba(123, 216, 143, 0.16);
+  border: 1px solid rgba(123, 216, 143, 0.4);
+  color: #c7f3d3;
+}
+.app-install:hover { background: rgba(123, 216, 143, 0.3); }
+
+.app-remove {
+  background: rgba(255, 120, 120, 0.12);
+  border: 1px solid rgba(255, 120, 120, 0.3);
+  color: #ffd0d0;
+}
+.app-remove:hover { background: rgba(255, 120, 120, 0.24); }
+
+/* ---------------- ABOUT ---------------- */
+.about-hero {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 12px;
+  margin-bottom: 18px;
+}
+
+.about-logo { font-size: 40px; }
+.about-name { font-size: 17px; font-weight: 700; }
+.about-tag { font-size: 12px; color: rgba(255, 255, 255, 0.5); }
+
+.about-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.about-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 16px;
+  font-size: 12.5px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.about-row:last-child { border-bottom: none; }
+.about-key { color: rgba(255, 255, 255, 0.55); }
+.about-val { font-weight: 500; text-align: right; }
